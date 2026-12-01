@@ -1,0 +1,15 @@
+[Unit]
+Description=Bot de agendamento (Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bot
+WorkingDirectory=/opt/agendabot
+ExecStart=/opt/agendabot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
